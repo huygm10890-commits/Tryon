@@ -1,0 +1,13 @@
+{
+  "name": "tryon-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web thay đồ ảo — giữ nguyên khuôn mặt, vóc dáng và khung cảnh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

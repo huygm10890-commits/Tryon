@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Thay Đồ">
+<title>Thay Đồ Ảo — giữ nguyên mặt &amp; cảnh</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>👕 Thay Đồ Ảo</h1>
+  <span class="badge" id="badgeUnlimited">Không giới hạn lượt</span>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>1 · Ảnh người</h2>
+    <div class="row">
+      <label class="btn ghost">
+        Chọn ảnh
+        <input type="file" id="personFile" accept="image/*" hidden>
+      </label>
+      <span class="hint" id="personHint">Chưa có ảnh</span>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap" hidden>
+      <div class="stage" id="stage">
+        <img id="personImg" alt="Ảnh người">
+        <div class="sel" id="sel">
+          <span class="h tl" data-h="tl"></span>
+          <span class="h tr" data-h="tr"></span>
+          <span class="h bl" data-h="bl"></span>
+          <span class="h br" data-h="br"></span>
+        </div>
+      </div>
+      <p class="hint">Kéo khung để chọn <b>vùng quần áo</b>. Mọi thứ ngoài khung (mặt, tóc, nền, tay…) được giữ nguyên <b>từng pixel</b> từ ảnh gốc.</p>
+      <div class="row">
+        <button class="btn tiny" id="btnPresetTorso">Vùng thân trên</button>
+        <button class="btn tiny" id="btnPresetFull">Toàn ảnh</button>
+        <button class="btn tiny" id="btnPresetLower">Vùng thân dưới</button>
+        <label class="feather">Viền mềm
+          <input type="range" id="feather" min="0" max="35" value="10">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Trang phục</h2>
+    <div class="row">
+      <label class="btn ghost">
+        Ảnh trang phục
+        <input type="file" id="garmentFile" accept="image/*" hidden>
+      </label>
+      <span class="hint" id="garmentHint">Không bắt buộc</span>
+    </div>
+    <img id="garmentImg" class="garment-preview" alt="Trang phục" hidden>
+    <textarea id="desc" rows="2" placeholder="Mô tả thêm (vd: áo hoodie đen, in hình rồng, form rộng — hoặc &quot;áo sơ mi trắng tay dài&quot; nếu không có ảnh trang phục)"></textarea>
+  </section>
+
+  <section class="card">
+    <button class="btn primary big" id="btnGo">✨ Thay đồ</button>
+    <div class="progress" id="progress" hidden><div class="bar" id="bar"></div></div>
+    <p class="hint" id="status">Sẵn sàng</p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>3 · Kết quả</h2>
+    <div class="result-wrap">
+      <canvas id="resultCanvas"></canvas>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnCompare">Giữ để so sánh</button>
+      <button class="btn" id="btnDownload">Tải ảnh</button>
+      <button class="btn ghost" id="btnAgain">Thay tiếp</button>
+    </div>
+  </section>
+
+  <section class="card" id="historyCard" hidden>
+    <h2>Lịch sử máy này</h2>
+    <div class="strip" id="historyStrip"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span id="footInfo">Đang tải cấu hình…</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
